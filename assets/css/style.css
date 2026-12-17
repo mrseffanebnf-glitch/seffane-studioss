@@ -413,7 +413,8 @@ b{font-weight:600;color:#fff}
 .countdown b{display:block;font-family:"Montserrat",var(--display);font-weight:900;font-size:2.2rem;line-height:1.1;color:var(--gold-2);direction:ltr}
 .countdown span{font-size:.85rem;color:var(--muted)}
 .countdown.over{display:none}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch}
+@media (max-width:1240px){.plans{grid-template-columns:repeat(2,1fr);max-width:900px;margin-inline:auto}}
 .plan{position:relative;display:flex;flex-direction:column;padding:38px 30px 32px;transition:transform .5s var(--ease),border-color .5s}
 .plan:hover{transform:translateY(-6px);border-color:rgba(127,240,255,.4)}
 .plan.featured{border-color:rgba(245,199,107,.55);box-shadow:0 0 0 1px rgba(245,199,107,.2) inset,0 30px 80px -30px rgba(245,199,107,.45)}
@@ -435,3 +436,6 @@ body.promo-over .p-after,body.promo-over .plan-badge-promo{display:none}
 
 .web-note{margin:-10px 0 26px;padding:14px 18px;border-radius:16px;border:1px solid rgba(127,240,255,.35);background:rgba(56,225,255,.07);color:#dbe4f7;line-height:1.7}
 .web-note b{color:var(--cyan-2)}
+
+.plan-badge-x{background:linear-gradient(135deg,#38e1ff,#7ff0ff);color:#04111f}
+.plan-express{border-color:rgba(127,240,255,.4)}
