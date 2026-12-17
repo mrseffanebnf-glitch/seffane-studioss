@@ -432,3 +432,6 @@ b{font-weight:600;color:#fff}
 .plans-note{text-align:center;margin:30px auto 0;max-width:820px}
 body.promo-over .p-after,body.promo-over .plan-badge-promo{display:none}
 @media (max-width:960px){.plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}.countdown div{min-width:70px}.countdown b{font-size:1.8rem}}
+
+.web-note{margin:-10px 0 26px;padding:14px 18px;border-radius:16px;border:1px solid rgba(127,240,255,.35);background:rgba(56,225,255,.07);color:#dbe4f7;line-height:1.7}
+.web-note b{color:var(--cyan-2)}
