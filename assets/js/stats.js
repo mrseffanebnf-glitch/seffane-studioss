@@ -3,7 +3,10 @@
 (() => {
   if (!/github\.io$|seffane/i.test(location.hostname) || /^(localhost|127\.)/.test(location.hostname)) return;
   const NS = "seffane-studioss";
-  const hit = k => { try { fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`, { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {}); } catch (e) {} };
+  // Les compteurs partent un par un (le service refuse parfois deux envois en même temps), avec un 2e essai.
+  let file = Promise.resolve();
+  const envoi = k => fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${k}`, { cache: "no-store", keepalive: true }).then(r => { if (!r.ok) throw new Error(r.status); });
+  const hit = k => { file = file.then(() => envoi(k).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => envoi(k)).catch(() => {}))); };
   hit("visites");
   try { if (!localStorage.getItem("ss_vu")) { localStorage.setItem("ss_vu", "1"); hit("visiteurs"); } } catch (e) {}
   document.addEventListener("click", e => {
