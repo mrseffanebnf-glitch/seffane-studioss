@@ -180,15 +180,6 @@ window.VITRINE = [
   "duree": 7.6
  },
  {
-  "id": "v21",
-  "titre": "شطيح حدا البحر",
-  "cat": "لقطات",
-  "type": "video",
-  "src": "assets/vitrine/v21.mp4",
-  "poster": "assets/vitrine/v21.jpg",
-  "duree": 4.2
- },
- {
   "id": "v22",
   "titre": "حنان فالتيراس",
   "cat": "حنان",
