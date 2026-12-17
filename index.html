@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/cairo-arabic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/vitrine.css?v=2">
 </head>
 <body>
 
@@ -204,37 +205,56 @@
 </section>
 
 <!-- ============ WORK ============ -->
-<section class="section" id="work">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="eyebrow" dir="ltr">// PORTFOLIO</p>
-      <h2>كلشي هادشي <span class="gold-text">مصاوب بالذكاء الاصطناعي</span></h2>
-      <p class="sec-lead">حتى لقطة ماتصورات بكاميرا. كليكي على أي فيديو باش تشوفو بالصوت.</p>
-    </header>
+<section class="vitrine" id="work">
+  <header class="vt-head container reveal">
+    <p class="eyebrow" dir="ltr">// HOLO·CINEMA 360°</p>
+    <h2>شوف الخدمة ديالنا <span class="gold-text">بالصوت والصورة</span></h2>
+    <p class="sec-lead">دوّر الدائرة بيدك، شغّل الصوت، وكليكي على الشاشة باش تشوف الفيديو كامل. كلشي هادشي مصاوب بالذكاء الاصطناعي.</p>
+  </header>
+  <div class="vt-filters" id="vtFilters" aria-label="فلتر"></div>
 
-    <div class="filters reveal" role="tablist" aria-label="فلتر">
-      <button class="filter is-on" data-filter="all" role="tab" aria-selected="true">الكل</button>
-      <button class="filter" data-filter="ads" role="tab" aria-selected="false">إعلانات</button>
-      <button class="filter" data-filter="wow" role="tab" aria-selected="false">مشاهد خيالية</button>
-      <button class="filter" data-filter="life" role="tab" aria-selected="false">لايف ستايل</button>
+  <div class="vt-stage" id="vtStage" tabindex="0" aria-label="معرض 360 درجة، استعمل الأسهم باش تدور">
+    <canvas class="vt-ambi" id="vtAmbi" aria-hidden="true"></canvas>
+    <div class="vt-beam" aria-hidden="true"></div>
+    <div class="vt-floor" aria-hidden="true"></div>
+    <div class="vt-world" id="vtWorld"><div class="vt-ring" id="vtRing"></div></div>
+    <div class="vt-hud" aria-hidden="true">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+      <div class="vt-live"><i></i>LIVE · AI CINEMA</div>
+      <div class="vt-deg" id="vtDeg">000°<small>ROTATION</small></div>
+      <div class="vt-compass" id="vtCompass"></div>
+      <p class="vt-hint">⟵ دوّر بيدك ⟶</p>
     </div>
+    <button class="vt-arrow vt-prev" id="vtPrev" type="button" aria-label="اللي قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="vt-arrow vt-next" id="vtNext" type="button" aria-label="اللي من بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  </div>
 
-    <div class="work-grid" id="workGrid">
-      <button class="work-item" data-cat="ads" data-video="pub-fursa-v1"><video data-src="assets/video/pub-fursa-v1.mp4" poster="assets/img/pub-fursa-v1.jpg" muted loop playsinline preload="none"></video><span class="tag">إعلان</span><span class="cap">إعلان STUDIOSS · شاشات 3D</span></button>
-      <button class="work-item" data-cat="wow" data-video="ecran"><video data-src="assets/video/ecran.mp4" poster="assets/img/ecran.jpg" muted loop playsinline preload="none"></video><span class="tag">خيالي</span><span class="cap">خارج من الشاشة</span></button>
-      <button class="work-item" data-cat="wow" data-video="rhino"><video data-src="assets/video/rhino.mp4" poster="assets/img/rhino.jpg" muted loop playsinline preload="none"></video><span class="tag">خيالي</span><span class="cap">راكب على وحيد القرن</span></button>
-      <button class="work-item" data-cat="wow" data-video="glace"><video data-src="assets/video/glace.mp4" poster="assets/img/glace.jpg" muted loop playsinline preload="none"></video><span class="tag">خيالي</span><span class="cap">كاسحة الجليد</span></button>
-      <button class="work-item" data-cat="life" data-video="engin"><video data-src="assets/video/engin.mp4" poster="assets/img/engin.jpg" muted loop playsinline preload="none"></video><span class="tag">مهن</span><span class="cap">فالشونطي</span></button>
-      <button class="work-item" data-cat="life" data-video="bateau"><video data-src="assets/video/bateau.mp4" poster="assets/img/bateau.jpg" muted loop playsinline preload="none"></video><span class="tag">لايف</span><span class="cap">كتسوق الباطو</span></button>
-      <button class="work-item" data-cat="wow" data-video="chasse"><video data-src="assets/video/chasse.mp4" poster="assets/img/chasse.jpg" muted loop playsinline preload="none"></video><span class="tag">خيالي</span><span class="cap">هارب من وحيد القرن</span></button>
-      <button class="work-item" data-cat="life" data-video="boxe"><video data-src="assets/video/boxe.mp4" poster="assets/img/boxe.jpg" muted loop playsinline preload="none"></video><span class="tag">رياضة</span><span class="cap">البوكس</span></button>
-      <button class="work-item" data-cat="life" data-video="bureau"><video data-src="assets/video/bureau.mp4" poster="assets/img/bureau.jpg" muted loop playsinline preload="none"></video><span class="tag">مهن</span><span class="cap">سيدة أعمال</span></button>
-      <button class="work-item" data-cat="wow" data-video="joie"><video data-src="assets/video/joie.mp4" poster="assets/img/joie.jpg" muted loop playsinline preload="none"></video><span class="tag">خيالي</span><span class="cap">سيلفي فالجليد</span></button>
-      <button class="work-item" data-cat="life" data-video="plage"><video data-src="assets/video/plage.mp4" poster="assets/img/plage.jpg" muted loop playsinline preload="none"></video><span class="tag">لايف</span><span class="cap">الغروب فالبحر</span></button>
-      <button class="work-item" data-cat="ads" data-video="cafe"><video data-src="assets/video/cafe.mp4" poster="assets/img/cafe.jpg" muted loop playsinline preload="none"></video><span class="tag">إعلان</span><span class="cap">مسمن وأتاي فالقهوة</span></button>
+  <div class="vt-bar glass">
+    <div class="vt-info">
+      <div class="vt-meta"><b id="vtCat"></b><span dir="ltr" id="vtCount"></span><span dir="ltr" id="vtDur"></span></div>
+      <h3 id="vtTitle"></h3>
     </div>
+    <div class="vt-ctrls">
+      <button class="vt-btn" id="vtPrev2" type="button" aria-label="اللي قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="vt-btn" id="vtPlay" type="button" aria-label="تشغيل / توقيف"></button>
+      <button class="vt-btn vt-sound" id="vtSound" type="button" aria-pressed="false"><span class="vt-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>شغّل الصوت</span></button>
+      <button class="vt-btn" id="vtFull" type="button" aria-label="شاشة كاملة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3H4zm10-5h6v5h-2V6h-4V4zM4 15h2v3h3v2H4v-5zm14 3v-3h2v5h-6v-2h4z"/></svg></button>
+      <button class="vt-btn" id="vtNext2" type="button" aria-label="اللي من بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="vt-prog" id="vtProg"><i id="vtProgI"></i></div>
   </div>
 </section>
+
+<!-- salle de cinéma plein écran -->
+<div class="vt-theater" id="vtTheater" role="dialog" aria-modal="true" aria-label="فيديو" hidden>
+  <canvas id="vtThCanvas" aria-hidden="true"></canvas><div class="vt-th-grid"></div>
+  <div class="vt-th-title" id="vtThTitle"></div>
+  <div class="vt-th-frame" id="vtThFrame"></div>
+  <i class="vt-th-c a"></i><i class="vt-th-c b"></i><i class="vt-th-c c"></i><i class="vt-th-c d"></i>
+  <button class="vt-th-btn vt-th-close" id="vtThClose" type="button" aria-label="سد">✕</button>
+  <button class="vt-th-btn vt-th-prev" id="vtThPrev" type="button" aria-label="اللي قبل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="vt-th-btn vt-th-next" id="vtThNext" type="button" aria-label="اللي من بعد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+</div>
 
 <!-- ============ FORMATION ============ -->
 <section class="section formation-sec" id="formation">
@@ -399,6 +419,8 @@
   <symbol id="i-bot" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="16" width="30" height="22" rx="6"/><path d="M24 16V9m-3 0h6"/><circle cx="18" cy="26" r="2.2" fill="currentColor"/><circle cx="30" cy="26" r="2.2" fill="currentColor"/><path d="M19 32.5c3 2 7 2 10 0M5 24v6M43 24v6"/></g></symbol>
 </svg>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=2" defer></script>
+<script src="assets/js/vitrine-data.js?v=2" defer></script>
+<script src="assets/js/vitrine.js?v=2" defer></script>
 </body>
 </html>
