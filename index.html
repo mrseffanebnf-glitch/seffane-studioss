@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/cairo-arabic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/inscription.css?v=8">
 <link rel="stylesheet" href="assets/css/vitrine.css?v=7">
 </head>
 <body>
@@ -40,6 +41,7 @@
     <a href="#formation">الفورماسيون</a>
     <a href="#prices">الأثمنة</a>
     <a href="#contact">تواصل</a>
+    <a href="#inscription" class="nav-ins">📝 التسجيل</a>
   </nav>
   <a class="btn btn-gold btn-sm nav-cta wa-link" href="#" data-msg="السلام، بغيت نعرف أكثر على SEFFANE STUDIOSS">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>واتساب</span>
@@ -67,6 +69,7 @@
         <a class="btn btn-gold wa-link" href="#" data-msg="السلام، بغيت نبدا مع SEFFANE STUDIOSS">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>تواصل معانا فالواتساب
         </a>
+        <a class="btn btn-ghost" href="#inscription" data-ins-open="hero">📝 سجّل فالدورات المجانية</a>
         <a class="btn btn-ghost" href="#work">شوف الأعمال ديالنا</a>
       </div>
       <ul class="hero-tags reveal d4">
@@ -150,6 +153,7 @@
 </section>
 
 <!-- ============ STEPS ============ -->
+<div class="ins-band reveal"><div class="container"><p>🔔 كاينين <span>دورات مجانية</span> جايين، سجّل باش نعلموك</p><a class="btn btn-gold btn-sm" href="#inscription" data-ins-open="bande-services">📝 سجّل مجانا</a></div></div>
 <section class="section steps-sec" id="steps">
   <div class="container">
     <header class="sec-head reveal">
@@ -257,6 +261,7 @@
 </div>
 
 <!-- ============ FORMATION ============ -->
+<div class="ins-band reveal"><div class="container"><p>🎁 بغيتي تجرب قبل؟ <span>سجّل فالدورات المجانية</span> ونعلموك ملي تكون وحدة</p><a class="btn btn-gold btn-sm" href="#inscription" data-ins-open="bande-vitrine">📝 سجّل مجانا</a></div></div>
 <section class="section formation-sec" id="formation">
   <div class="container">
     <div class="formation glass reveal">
@@ -296,6 +301,26 @@
 
 
 <!-- ============ PRIX / PROMO ============ -->
+<!-- ============ INSCRIPTION ============ -->
+<section class="section ins-sec" id="inscription">
+  <div class="container">
+    <div class="ins-wrap reveal">
+      <div class="ins-info">
+        <span class="ins-badge"><i></i>الدورات المجانية</span>
+        <h2>سجّل دابا، <span class="gold-text">وما تفوتك حتى دورة مجانية</span></h2>
+        <p>مرة مرة كنديرو <b>دورات مجانية</b> أونلاين فالواتساب: كنوريوك كيفاش كتصاوب إعلانات وفيديوهات وسيتات بالذكاء الاصطناعي. البلايص محدودة، واللي مسجلين كيعرفو هوما الأولين.</p>
+        <ul class="ins-perks">
+          <li>🔔 <span><b>كنعلموك فالواتساب</b> قبل ما تبدا الدورة المجانية، باش تحجز البلاصة ديالك</span></li>
+          <li>🎁 <span>كتوصلك <b>العروض والجديد</b> ديال الفورماسيون قبل الناس</span></li>
+          <li>🆓 <span>التسجيل <b>مجاني</b> وما كيلزمك بحتى حاجة</span></li>
+        </ul>
+      </div>
+      <form class="ins-form" data-ins-form="section" novalidate></form>
+    </div>
+  </div>
+  <datalist id="villes"><option value="الدار البيضاء"><option value="الرباط"><option value="أكادير"><option value="مراكش"><option value="فاس"><option value="طنجة"><option value="مكناس"><option value="وجدة"><option value="القنيطرة"><option value="تطوان"><option value="سلا"><option value="الجديدة"><option value="آسفي"><option value="بني ملال"><option value="تارودانت"><option value="العيون"><option value="الناظور"><option value="خريبكة"><option value="إنزكان"><option value="أيت ملول"><option value="تزنيت"><option value="الصويرة"></datalist>
+</section>
+
 <section class="section prices-sec" id="prices">
   <div class="container">
     <header class="sec-head reveal">
@@ -387,6 +412,7 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
+<div class="ins-band reveal"><div class="container"><p>📝 ما زال ما تسجلتيش؟ <span>التسجيل مجاني</span> وكتعرف بالدورات المجانية الأول</p><a class="btn btn-gold btn-sm" href="#inscription" data-ins-open="bande-faq">📝 سجّل مجانا</a></div></div>
 <section class="section contact-sec" id="contact">
   <div class="container">
     <div class="contact glass reveal">
@@ -441,5 +467,6 @@
 <script src="assets/js/vitrine-data.js?v=7" defer></script>
 <script src="assets/js/vitrine.js?v=7" defer></script>
 <script src="assets/js/stats.js?v=7" defer></script>
+<script src="assets/js/inscription.js?v=8" defer></script>
 </body>
 </html>
