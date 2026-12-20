@@ -14,6 +14,7 @@
     const wa = t.closest(".wa-link");
     if (wa) { hit("clic-whatsapp"); if (/سجل/.test(wa.dataset.msg || "")) hit("clic-inscription"); return; }
     if (t.closest("#vtFull") || t.closest(".vt-panel.is-front") || t.closest("[data-video]")) hit("video-ouverte");
+    if (t.closest("[data-stat=cv]")) hit("clic-cv-video");
     const s = t.closest("#vtSound"); if (s && !s.classList.contains("is-on")) hit("son");
   }, true);
   const prix = document.getElementById("prices");

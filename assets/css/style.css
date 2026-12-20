@@ -439,3 +439,13 @@ body.promo-over .p-after,body.promo-over .plan-badge-promo{display:none}
 
 .plan-badge-x{background:linear-gradient(135deg,#38e1ff,#7ff0ff);color:#04111f}
 .plan-express{border-color:rgba(127,240,255,.4)}
+
+/* CV vidéo (20/12/2026) */
+.cv-box{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px)}
+.cv-box h2{margin:0 0 14px}
+.cv-lead{color:#dbe4f7;line-height:1.9;margin:0 0 18px}
+.cv-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.cv-media{position:relative;display:block;border-radius:24px;overflow:hidden;border:2px solid rgba(245,199,107,.5);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 50px rgba(245,199,107,.15);max-width:300px;justify-self:center}
+.cv-media img{display:block;width:100%;height:auto}
+.cv-play{position:absolute;inset:auto 0 18px 0;margin:auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(5,11,28,.8);border:2px solid var(--gold,#F5C76B);color:var(--gold,#F5C76B);font-size:1.4rem}
+@media (max-width:960px){.cv-box{grid-template-columns:1fr}.cv-media{max-width:260px}}
