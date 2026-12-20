@@ -3,6 +3,7 @@
    Données : window.VITRINE (assets/js/vitrine-data.js)
    ========================================================== */
 (() => {
+  const tr = s => (window.I18N && window.I18N[s]) || s;
   const DATA = window.VITRINE || [];
   const stage = document.getElementById("vtStage");
   if (!stage || !DATA.length) return;
@@ -20,7 +21,7 @@
     const n = c === "الكل" ? DATA.length : DATA.filter(d => d.cat === c).length;
     const b = document.createElement("button");
     b.className = "vt-chip" + (k ? "" : " is-on"); b.type = "button";
-    b.innerHTML = `${c}<b dir="ltr">${n}</b>`;
+    b.innerHTML = `${tr(c)}<b dir="ltr">${n}</b>`;
     b.addEventListener("click", () => { fbox.querySelectorAll(".vt-chip").forEach(x => x.classList.toggle("is-on", x === b)); build(c); });
     fbox.appendChild(b);
   });
@@ -44,8 +45,8 @@
       p.className = "vt-panel" + (d.type === "image" ? " is-img" : "");
       p.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`;
       p.innerHTML = `<img src="${d.type === "image" ? d.src : d.poster}" alt="" decoding="async">
-        <i class="vt-scan"></i><span class="vt-tag">${d.cat}</span><span class="vt-num">${String(i + 1).padStart(2, "0")}</span>
-        <span class="vt-cap">${d.titre}</span><span class="vt-play">${ICON_PLAY}</span><i class="vt-shade" style="position:absolute;inset:0;background:#040915;pointer-events:none;z-index:4;opacity:0"></i>`;
+        <i class="vt-scan"></i><span class="vt-tag">${tr(d.cat)}</span><span class="vt-num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="vt-cap">${tr(d.titre)}</span><span class="vt-play">${ICON_PLAY}</span><i class="vt-shade" style="position:absolute;inset:0;background:#040915;pointer-events:none;z-index:4;opacity:0"></i>`;
       p.addEventListener("click", () => { if (moved) return; i === front ? openTheater(i) : goTo(i); });
       ring.appendChild(p); panels.push(p);
     });
@@ -86,10 +87,10 @@
     panels.forEach((p, i) => p.classList.toggle("is-front", i === idx));
     front = idx;
     const d = list[idx];
-    $("vtTitle").textContent = d.titre;
-    $("vtCat").textContent = d.cat;
+    $("vtTitle").textContent = tr(d.titre);
+    $("vtCat").textContent = tr(d.cat);
     $("vtCount").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
-    $("vtDur").textContent = d.duree ? fmt(d.duree) : "صورة";
+    $("vtDur").textContent = d.duree ? fmt(d.duree) : tr("صورة");
     if (vid.parentNode) { vid.pause(); vid.remove(); }
     $("vtProgI").style.width = "0";
     clearTimeout(settleT);
@@ -163,7 +164,7 @@
   function setSound(on) {
     soundOn = on; vid.muted = !on;
     sbtn.classList.toggle("is-on", on);
-    sbtn.querySelector("span").textContent = on ? "الصوت خدام" : "شغّل الصوت";
+    sbtn.querySelector("span").textContent = on ? tr("الصوت خدام") : tr("شغّل الصوت");
     sbtn.setAttribute("aria-pressed", on);
     if (on) { clearTimeout(autoT); if (front >= 0 && list[front].type === "video") { if (!vid.parentNode) startFront(); vid.play().catch(() => {}); } }
     else startFront();
@@ -209,7 +210,7 @@
   thCv.width = 64; thCv.height = 36;
   function showTh(i) {
     thIdx = (i + n) % n; const d = list[thIdx];
-    $("vtThTitle").innerHTML = `<small dir="ltr">${String(thIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")} · ${d.cat}</small>${d.titre}`;
+    $("vtThTitle").innerHTML = `<small dir="ltr">${String(thIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")} · ${tr(d.cat)}</small>${tr(d.titre)}`;
     thFrame.innerHTML = ""; thFrame.classList.toggle("is-img", d.type === "image");
     if (d.type === "video") { thVid.src = d.src; thVid.poster = d.poster; thVid.muted = false; thFrame.appendChild(thVid); thVid.play().catch(() => {}); }
     else { thVid.pause(); thImg.src = d.src; thFrame.appendChild(thImg); }

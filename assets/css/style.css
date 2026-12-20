@@ -465,3 +465,29 @@ body.promo-over .p-after,body.promo-over .plan-badge-promo{display:none}
 .who-mark{flex:none;display:grid;place-items:center;width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--gold-3));color:#1a1200;font-weight:900;font-size:2rem}
 @media (max-width:1100px){.pay-cards{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.pay-cards{grid-template-columns:1fr}.who{flex-direction:column;text-align:center}}
+
+/* Menu des langues (20/12/2026) */
+.lang{position:relative;flex:none}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-weight:800;font-size:.82rem;color:#fff;user-select:none;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"\25BE";font-size:.75em;opacity:.7}
+.lang[open] summary{border-color:rgba(245,199,107,.6)}
+.lang-list{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:8px;border-radius:14px;background:#0b1226;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.55);display:grid;gap:2px;z-index:300}
+.lang-list a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 12px;border-radius:9px;color:#dbe4f7;text-decoration:none;font-size:.92rem;font-weight:600}
+.lang-list a:hover{background:rgba(255,255,255,.08)}
+.lang-list a[aria-current]{color:#f5c76b;font-weight:800}
+.lang-list small{opacity:.55;font-weight:800;font-size:.72rem}
+
+/* En-tête : menu burger quand les liens ne tiennent pas (classe .compact posée par main.js) — 20/12/2026 */
+.nav{gap:20px}
+.nav>*{flex-shrink:0}
+.nav-links a{padding:8px 10px;font-size:.92rem;white-space:nowrap}
+.nav.compact .nav-links{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;gap:6px;padding:96px 24px 30px;margin:0;background:rgba(5,11,28,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transform:translateY(-105%);transition:transform .5s var(--ease);z-index:-1}
+.nav.compact .nav-links.is-open{transform:none}
+.nav.compact .nav-links a{font-size:1.25rem;padding:12px 16px}
+.nav.compact .burger{display:block;margin-inline-start:0}
+.nav.compact .lang{margin-inline-start:auto}
+@media (max-width:960px){.nav .lang{margin-inline-start:auto}.nav .burger{margin-inline-start:0}.nav-links a{white-space:normal}}
+@media (max-width:640px){.lang summary{padding:8px 10px}}
+@media (max-width:420px){.nav{gap:8px}.lang summary{padding:7px 9px;gap:4px}.lang summary::after{display:none}}
+[dir=ltr] .countdown{flex-direction:row-reverse}

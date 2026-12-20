@@ -1,6 +1,7 @@
 /* SEFFANE STUDIOSS — interactions */
 (() => {
   "use strict";
+  const tr = s => (window.I18N && window.I18N[s]) || s;
 
   /* ---- réglages : numéro WhatsApp (format international, sans + ni espaces) ---- */
   const WHATSAPP = "212633983456";
@@ -12,7 +13,7 @@
 
   /* ---- liens WhatsApp ---- */
   $$(".wa-link").forEach(a => {
-    const msg = a.dataset.msg || "السلام";
+    const msg = a.dataset.msg || tr("السلام");
     a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     a.target = "_blank";
     a.rel = "noopener";
@@ -68,6 +69,15 @@
   addEventListener("scroll", onScroll, { passive: true });
 
   const burger = $("#burger"), links = $("#navLinks");
+  // en-tête : si les liens ne tiennent pas sur une ligne (langue longue, écran moyen), on passe au menu burger
+  const navBar = $("#nav");
+  const ajuster = () => {
+    navBar.classList.remove("compact");
+    if (innerWidth <= 960) return;
+    const n = navBar.getBoundingClientRect();
+    if ([...navBar.children].some(c => { const r = c.getBoundingClientRect(); return r.width && (r.left < n.left - 1 || r.right > n.right + 1); })) navBar.classList.add("compact");
+  };
+  ajuster(); addEventListener("resize", ajuster); if (document.fonts) document.fonts.ready.then(ajuster);
   burger.addEventListener("click", () => {
     const open = burger.getAttribute("aria-expanded") !== "true";
     burger.setAttribute("aria-expanded", open);
@@ -101,7 +111,7 @@
     hv.muted = !hv.muted;
     if (!hv.muted) { hv.currentTime = 0; hv.play(); }
     sb.classList.toggle("is-on", !hv.muted);
-    sb.setAttribute("aria-label", hv.muted ? "شغل الصوت" : "سكت الصوت");
+    sb.setAttribute("aria-label", hv.muted ? tr("شغل الصوت") : tr("سكت الصوت"));
     $("use", sb).setAttribute("href", hv.muted ? "#i-mute" : "#i-sound");
   });
   // pause du hero quand il n'est plus visible
@@ -185,6 +195,7 @@
 
 /* ---- compte à rebours promo (fin : 1er janvier 2027, heure du Maroc) ---- */
 (() => {
+  const tr = s => (window.I18N && window.I18N[s]) || s;
   const END = new Date("2027-01-01T00:00:00+01:00").getTime();
   const cd = document.getElementById("countdown"); if (!cd) return;
   const pad = n => String(n).padStart(2, "0");
@@ -198,9 +209,9 @@
         const after = pl.querySelector(".p-after s"), now = pl.querySelector(".p-now b");
         if (after && now) now.textContent = after.textContent;
         const ex = pl.querySelector(".p-extra"); const exs = ex && ex.querySelector("s");
-        if (ex && exs) ex.innerHTML = '+ <b dir="ltr">' + exs.textContent + '</b> درهم ديال التسجيل';
+        if (ex && exs) ex.innerHTML = '+ <b dir="ltr">' + exs.textContent + '</b> ' + tr('درهم ديال التسجيل');
       });
-      const lead = document.getElementById("promoLead"); if (lead) lead.textContent = "الأثمنة ديال الفورماسيون. سولنا فالواتساب على المجموعة الجاية.";
+      const lead = document.getElementById("promoLead"); if (lead) lead.textContent = tr("الأثمنة ديال الفورماسيون. سولنا فالواتساب على المجموعة الجاية.");
       return;
     }
     t = Math.floor(t / 1000);
