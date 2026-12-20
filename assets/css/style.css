@@ -449,3 +449,19 @@ body.promo-over .p-after,body.promo-over .plan-badge-promo{display:none}
 .cv-media img{display:block;width:100%;height:auto}
 .cv-play{position:absolute;inset:auto 0 18px 0;margin:auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(5,11,28,.8);border:2px solid var(--gold,#F5C76B);color:var(--gold,#F5C76B);font-size:1.4rem}
 @media (max-width:960px){.cv-box{grid-template-columns:1fr}.cv-media{max-width:260px}}
+
+/* Paiement + qui est derrière (20/12/2026) */
+.pay-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.pay-c{padding:24px}
+.pay-c h3{margin:0 0 10px;font-size:1.08rem}
+.pay-c p{margin:0;color:#dbe4f7;line-height:1.85}
+.pay-rib{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.88rem;text-align:left}
+.pay-rib dt{color:var(--muted)}
+.pay-rib dd{margin:0;font-weight:700;color:var(--gold);word-break:break-all;font-family:var(--mono)}
+.pay-warn{text-align:center;margin:26px auto 0;max-width:760px;color:#dbe4f7}
+.who{display:flex;gap:20px;align-items:center;margin:40px auto 0;max-width:860px;padding:26px}
+.who h3{margin:0 0 8px}
+.who p{margin:0;color:#dbe4f7;line-height:1.9}
+.who-mark{flex:none;display:grid;place-items:center;width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,var(--gold),var(--gold-3));color:#1a1200;font-weight:900;font-size:2rem}
+@media (max-width:1100px){.pay-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pay-cards{grid-template-columns:1fr}.who{flex-direction:column;text-align:center}}
